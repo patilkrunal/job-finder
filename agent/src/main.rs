@@ -212,7 +212,7 @@ fn parse_json_loose(text: &str) -> Option<Value> {
     serde_json::from_str(&t[start..=end]).ok()
 }
 
-/// Removes Indian mobile numbers (e.g. "+91 90000 12345", "Phone: 9000012345") from text
+/// Removes Indian mobile numbers (e.g. "+91 95273 70923", "Phone: 9527370923") from text
 fn scrub_phone(text: &str) -> String {
     let phone_re = Regex::new(r"(?i)(phone|mobile|mob|ph|tel)?\s*[:.-]?\s*(\+?91[\s-]*)?\b[6-9]\d{4}[\s-]?\d{5}\b").unwrap();
     if !phone_re.is_match(text) {
@@ -462,7 +462,7 @@ fn looks_like_job_page(url: &str) -> bool {
     job_sites.iter().any(|s| u.contains(s)) || u.contains("/job") || u.contains("career")
 }
 
-/// "Tech Lead - .NET job at StarRez - Instahyre" → ("Tech Lead - .NET", "StarRez")
+/// "Tech Lead - Java job at StarRez - Instahyre" → ("Tech Lead - Java", "StarRez")
 /// "Optum hiring Senior Engineer Job in Hyderābād" → ("Senior Engineer", "Optum")
 fn tidy_title(title: &str, company: &str) -> (String, String) {
     let t = title.trim();
@@ -1110,15 +1110,15 @@ mod tests {
     }
     #[test]
     fn phone_scrub() {
-        assert_eq!(scrub_phone("Regards,\nSandeep\n+91 9000012345\nme@x.com"), "Regards,\nSandeep\nme@x.com");
-        assert_eq!(scrub_phone("Sandeep | Phone: +91 90000 12345 | me@x.com"), "Sandeep | me@x.com");
-        assert_eq!(scrub_phone("Sandeep, 9000012345, me@x.com"), "Sandeep, me@x.com");
+        assert_eq!(scrub_phone("Regards,\nKrunal\n+91 9527370923\npatilkrunal1198@gmail.com"), "Regards,\nKrunal\npatilkrunal1198@gmail.com");
+        assert_eq!(scrub_phone("Krunal | Phone: +91 95273 70923 | patilkrunal1198@gmail.com"), "Krunal | patilkrunal1198@gmail.com");
+        assert_eq!(scrub_phone("Krunal, 9527370923, patilkrunal1198@gmail.com"), "Krunal, patilkrunal1198@gmail.com");
         assert_eq!(scrub_phone("10+ years, 2026 budget 500000"), "10+ years, 2026 budget 500000");
     }
     #[test]
     fn titles() {
-        assert_eq!(tidy_title("Tech Lead - .NET job at StarRez - Instahyre", ""), ("Tech Lead - .NET".into(), "StarRez".into()));
-        assert_eq!(tidy_title("Optum hiring Senior Full Stack Engineer (Core .Net) Job in Hyderābād", ""), ("Senior Full Stack Engineer (Core .Net)".into(), "Optum".into()));
-        assert_eq!(tidy_title(".NET Lead - Coforge | Naukri.com", "Coforge").0, ".NET Lead - Coforge");
+        assert_eq!(tidy_title("Tech Lead - Java job at StarRez - Instahyre", ""), ("Tech Lead - Java".into(), "StarRez".into()));
+        assert_eq!(tidy_title("Optum hiring Senior Full Stack Engineer (Java/Spring Boot) Job in Hyderābād", ""), ("Senior Full Stack Engineer (Java/Spring Boot)".into(), "Optum".into()));
+        assert_eq!(tidy_title("Java Lead - Coforge | Naukri.com", "Coforge").0, "Java Lead - Coforge");
     }
 }
