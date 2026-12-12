@@ -37,7 +37,9 @@
     "site:remoteok.com remote Java OR LangChain"
   ],
   "searches_per_run": 2,
-  "alert_feeds": [],
+  "alert_feeds": [
+    "https://www.google.com/alerts/feeds/18015749240348199404/14402005091129084569"
+  ],
   "core_skills": ["java", "spring boot", "microservices", "python", "django", "fastapi", "mongodb", "postgresql", "mysql", "kafka", "rabbitmq", "docker", "kubernetes", "jenkins", "graphql", "node.js", "system design", "low-level design"],
   "ai_skills": ["llm", "generative ai", "genai", "gen ai", "rasa", "insurer api mapping", "agentic ai", "langchain", "langgraph", "prompt engineering", "rag", "vector"],
   "good_titles": ["senior software engineer", "senior", "software engineer", "lead", "backend engineer", "java engineer", "sde 2", "ai engineer", "genai", "generative ai", "architect", "principal"],
